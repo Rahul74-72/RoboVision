@@ -19,10 +19,21 @@ The tests currently protect:
 From the RoboVision repository root:
 
 ```bash
+python -m pip install pytest
 python -m pytest tests/test_robot_tracking_source.py tests/test_geometry_normalization_source.py
 ```
 
 These tests are intentionally lightweight. Full runtime verification should be performed separately on the target machine with the camera and required ML/TTS dependencies installed.
+
+## Numerical geometry regressions
+
+The source checks above do not execute geometry calculations. Follow the
+[geometry testing guide](GEOMETRY_TESTING.md) to install NumPy and run numerical
+checks for extreme inputs, variance masking, dtype, and normalization invariants.
+
+`tests/test_production_geometry_integration.py` separately checks that the runtime
+uses the shared normalization helper. Keep source checks, numerical checks, and
+camera-based verification distinct when reporting test results.
 
 ## Recognition edge cases
 
